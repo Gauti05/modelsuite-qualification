@@ -35,7 +35,7 @@ const SubmissionsPage = () => {
     <div className="flex min-h-screen bg-bg-dark">
       <Sidebar />
 
-      <main className="ml-60 flex-1 px-10 py-9">
+      <main className="md:ml-[240px] flex-1 px-4 sm:px-10 py-9 pt-20 md:pt-9 min-w-0" style={{ maxWidth: '100%' }}>
 
         {/* Header */}
         <div className="mb-8">
@@ -44,7 +44,7 @@ const SubmissionsPage = () => {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-4 gap-4 mb-7">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-7">
           {[
             { label: 'Total',    value: submissions.length, color: 'text-text-primary' },
             { label: 'Pending',  value: pending,            color: 'text-info'         },
@@ -118,11 +118,15 @@ const SubmissionsPage = () => {
 
                       {/* File link */}
                       <td className={tdCls}>
-                        {sub.fileUrl ? (
-                          <a href={sub.fileUrl} target="_blank" rel="noreferrer"
-                            className="text-primary text-[13px] hover:text-secondary underline underline-offset-2 transition-colors">
-                            View ↗
-                          </a>
+                        {sub.fileUrls && sub.fileUrls.length > 0 ? (
+                          <div className="flex flex-col gap-1">
+                            {sub.fileUrls.map((url, i) => (
+                              <a key={i} href={url} target="_blank" rel="noreferrer"
+                                className="text-primary text-[13px] hover:text-secondary underline underline-offset-2 transition-colors">
+                                View File {i + 1} ↗
+                              </a>
+                            ))}
+                          </div>
                         ) : (
                           <span className="text-text-faint text-[13px] italic">None</span>
                         )}

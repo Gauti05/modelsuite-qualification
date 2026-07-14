@@ -31,7 +31,7 @@ const TalentDashboard = () => {
     <div className="flex min-h-screen" style={{ background: '#050505' }}>
       <TalentSidebar />
 
-      <main className="ml-[220px] flex-1 px-8 py-8" style={{ maxWidth: 'calc(100vw - 220px)' }}>
+      <main className="md:ml-[220px] flex-1 px-4 sm:px-8 py-8 pt-20 md:pt-8" style={{ maxWidth: '100%' }}>
 
         {/* Header */}
         <div className="mb-7 page-section">

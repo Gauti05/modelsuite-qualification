@@ -1,5 +1,6 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useState } from 'react';
 
 /* ── Clean SVG line-art icons ── */
 const IconDashboard = () => (
@@ -34,10 +35,25 @@ const TalentSidebar = () => {
   const { user, logout } = useAuth();
   const navigate  = useNavigate();
   const location  = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <aside className="fixed inset-y-0 left-0 w-[220px] flex flex-col z-50"
-      style={{ background: '#0D0D0D' }}>
+    <>
+      {/* Mobile Header */}
+      <div className="md:hidden fixed top-0 left-0 right-0 h-14 z-40 flex items-center justify-between px-4" style={{ background: '#0D0D0D', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+        <img src="/modelsuite-talents.png" alt="ModelSuite" className="h-5 object-contain" />
+        <button onClick={() => setIsOpen(!isOpen)} className="text-text-primary">
+           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+
+      {/* Overlay */}
+      {isOpen && (
+        <div className="md:hidden fixed inset-0 bg-black/50 z-40" onClick={() => setIsOpen(false)} />
+      )}
+
+      <aside className={`fixed inset-y-0 left-0 w-[220px] flex flex-col z-50 transform transition-transform duration-300 md:translate-x-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
+        style={{ background: '#0D0D0D' }}>
 
       {/* Brand */}
       <div className="flex items-center justify-center px-5 py-6">
@@ -92,6 +108,7 @@ const TalentSidebar = () => {
         </div>
       </div>
     </aside>
+    </>
   );
 };
 
